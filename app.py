@@ -1,4 +1,5 @@
 import random
+from datetime import date
 import streamlit as st
 
 st.set_page_config(
@@ -361,9 +362,76 @@ div.stButton { text-align: center; }
     50%      { transform: scale(1.2); }
 }
 
+/* ---------- Surprise ---------- */
+.gift-wrap {
+    text-align: center; padding: 50px 20px 20px 20px;
+    position: relative; z-index: 1;
+}
+.gift {
+    font-size: 130px; display: inline-block;
+    animation: shake 2.4s ease-in-out infinite;
+    filter: drop-shadow(0 14px 22px rgba(216, 27, 115, 0.35));
+}
+@keyframes shake {
+    0%, 60%, 100% { transform: rotate(0deg) scale(1); }
+    65% { transform: rotate(-9deg) scale(1.06); }
+    72% { transform: rotate(9deg) scale(1.06); }
+    79% { transform: rotate(-6deg) scale(1.04); }
+    86% { transform: rotate(5deg) scale(1.02); }
+}
+.gift-wrap h2 { font-size: 44px; font-style: italic; margin: 6px 0; }
+.gift-wrap p  { color: #6b3a52; font-size: 17px; }
+
+.reveal {
+    text-align: center;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,0.25) 0%, transparent 35%),
+        linear-gradient(135deg, #ff7fb0 0%, #e83e8c 50%, #b3124f 100%);
+    color: #fff; border-radius: 32px;
+    padding: 60px 26px;
+    box-shadow: 0 22px 55px rgba(200, 30, 100, 0.38);
+    position: relative; z-index: 1;
+}
+.reveal .script { font-family: 'Great Vibes', cursive; font-size: 34px; color: #ffe3ee; }
+.reveal .year {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 110px; font-weight: 600; font-style: italic; line-height: 1;
+    text-shadow: 0 4px 24px rgba(120, 0, 50, 0.3);
+}
+.reveal h2 { color: #fff; font-size: 40px; margin: 6px 0 14px 0; font-style: italic; }
+.reveal p  { max-width: 640px; margin: 0 auto; font-size: 18px; line-height: 1.8; color: #fff0f6; }
+
+.tiles { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin: 8px 0 4px 0; position: relative; z-index: 1; }
+.tile {
+    background: #fff; border: 1px solid #ffc2da; border-radius: 20px;
+    padding: 20px 26px; min-width: 150px; text-align: center;
+    box-shadow: 0 8px 22px rgba(232, 62, 140, 0.15);
+}
+.tile .num { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 700; color: #c2185b; line-height: 1; }
+.tile .lbl { font-size: 13px; color: #a3205a; margin-top: 6px; font-weight: 600; }
+
+.month-card {
+    background: #fff; border: 1px solid #ffc2da; border-radius: 18px;
+    padding: 18px 20px; margin-bottom: 14px; min-height: 140px;
+    box-shadow: 0 6px 18px rgba(232, 62, 140, 0.1);
+    position: relative; z-index: 1;
+}
+.month-card .m { font-family: 'Great Vibes', cursive; font-size: 26px; color: #d6478a; line-height: 1; }
+.month-card p { margin: 6px 0 0 0; font-size: 14.5px; line-height: 1.65; color: #5d2c44; }
+
+.yes-box {
+    text-align: center; background: #fff; border: 2px dashed #ff8fbb;
+    border-radius: 26px; padding: 34px 24px; margin-top: 10px;
+    position: relative; z-index: 1;
+}
+.yes-box h3 { font-size: 34px; font-style: italic; margin: 0 0 6px 0; }
+.yes-box p  { color: #6b3a52; font-size: 16px; }
+
 /* ---------- Mobile ---------- */
 @media (max-width: 700px) {
     .hero h1 { font-size: 48px; }
+    .reveal .year { font-size: 76px; }
+    .gift { font-size: 100px; }
     .hero { padding: 50px 18px; }
     .section-heading h2 { font-size: 34px; }
     .pillar-hero h2 { font-size: 40px; }
@@ -384,6 +452,34 @@ div.stButton { text-align: center; }
 """,
     unsafe_allow_html=True,
 )
+
+# ------------------------- SURPRISE SETTINGS -------------------------
+# CHANGE THIS to your real engagement date (year, month, day)
+ENGAGEMENT_DATE = date(2025, 12, 16)
+
+MONTHS = [
+    ("Month 1", "The day we said yes to forever. My heart has never been so sure."),
+    ("Month 2", "Little by little, I found new reasons to smile every time I thought of you."),
+    ("Month 3", "I learned that home is not a place. It is the sound of your voice."),
+    ("Month 4", "Even the busiest days felt lighter because I knew you were mine."),
+    ("Month 5", "I fell in love with the way you care, quietly and completely."),
+    ("Month 6", "Halfway through our first year, and I would choose you all over again."),
+    ("Month 7", "Our silences became my favorite kind of conversation."),
+    ("Month 8", "You turned ordinary moments into memories I will keep forever."),
+    ("Month 9", "Every dream I have about the future now has you in it."),
+    ("Month 10", "I realised love isn't loud. It is you, staying beside me, every day."),
+    ("Month 11", "Almost a year, and my heart still skips when I see your name."),
+    ("Month 12", "One year of us. And this is only the beginning."),
+]
+
+REASONS = [
+    "The way you make my hardest days feel soft.",
+    "Your kindness, which reaches everyone around you.",
+    "The comfort I feel when I hear your voice.",
+    "Your strength, even when you don't realise you have it.",
+    "How you make me want to be a better person.",
+    "Because with you, I am simply home.",
+]
 
 # ------------------------- DATA -------------------------
 PILLARS = {
@@ -598,6 +694,157 @@ def render_pillar(key: str):
     )
 
 
+def _open_surprise():
+    st.session_state.surprise_open = True
+    st.session_state.surprise_fx = True
+
+
+def _close_surprise():
+    st.session_state.surprise_open = False
+    st.session_state.said_yes = False
+
+
+def _say_yes():
+    st.session_state.said_yes = True
+    st.session_state.yes_fx = True
+
+
+@_fragment
+def render_surprise():
+    st.session_state.setdefault("surprise_open", False)
+    st.session_state.setdefault("said_yes", False)
+
+    # ---- Locked gift ----
+    if not st.session_state.surprise_open:
+        st.markdown(
+            """
+<div class="gift-wrap">
+    <div class="gift">🎁</div>
+    <h2>Kiran, there is something for you</h2>
+    <p>I made this one just for you. Tap the button to open it.</p>
+</div>
+""",
+            unsafe_allow_html=True,
+        )
+        _, mid, _ = st.columns([1, 2, 1])
+        with mid:
+            st.button("🎁 Open your surprise", key="open_gift", on_click=_open_surprise)
+        return
+
+    if st.session_state.get("surprise_fx"):
+        st.balloons()
+        st.session_state.surprise_fx = False
+
+    # ---- Reveal ----
+    st.markdown(
+        """
+<div class="reveal">
+    <div class="script">happy anniversary, my love</div>
+    <div class="year">1</div>
+    <h2>Year of Being Engaged</h2>
+    <p>
+        A year ago you said yes, and my whole world got brighter.
+        This year with you was the most beautiful one of my life.
+        Thank you for every smile, every patient moment and every bit of love.
+        I'd choose you again today, tomorrow and always.
+    </p>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+
+    # ---- Counter ----
+    days = (date.today() - ENGAGEMENT_DATE).days
+    if days >= 0:
+        title, tiles = "Our Time Together as Fiancés", [
+            (f"{days:,}", "days"),
+            (f"{days // 7:,}", "weeks"),
+            (f"{days * 24:,}", "hours"),
+            (f"{days * 24 * 60:,}", "minutes"),
+        ]
+    else:
+        title, tiles = "Counting Down to Our Anniversary", [(f"{-days:,}", "days to go")]
+    st.markdown(
+        f"""
+<div class="section-heading">
+    <div class="script">every moment counts</div>
+    <h2>{title}</h2>
+</div>
+<div class="tiles">
+    {''.join(f'<div class="tile"><div class="num">{n}</div><div class="lbl">{l}</div></div>' for n, l in tiles)}
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+
+    # ---- 12 months ----
+    st.markdown(
+        """
+<div class="section-heading">
+    <div class="script">twelve months of us</div>
+    <h2>Our First Year</h2>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+    cols = st.columns(3)
+    for i, (m, text) in enumerate(MONTHS):
+        with cols[i % 3]:
+            st.markdown(
+                f'<div class="month-card"><div class="m">{m}</div><p>{text}</p></div>',
+                unsafe_allow_html=True,
+            )
+
+    # ---- Reasons ----
+    st.markdown(
+        """
+<div class="section-heading">
+    <div class="script">just a few of them</div>
+    <h2>Why I'd Say Yes Again</h2>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+    ra, rb = st.columns(2)
+    for i, r in enumerate(REASONS):
+        with (ra if i % 2 == 0 else rb):
+            st.markdown(f'<div class="mini-quote">💗 {r}</div>', unsafe_allow_html=True)
+
+    # ---- Final question ----
+    st.markdown('<div class="ornament">♡ ✦ ♡</div>', unsafe_allow_html=True)
+    if not st.session_state.said_yes:
+        st.markdown(
+            """
+<div class="yes-box">
+    <h3>One last question, Kiran</h3>
+    <p>Will you keep choosing me, for every year that comes?</p>
+</div>
+""",
+            unsafe_allow_html=True,
+        )
+        _, mid, _ = st.columns([1, 2, 1])
+        with mid:
+            st.button("💍 Yes, forever", key="say_yes", on_click=_say_yes)
+    else:
+        if st.session_state.get("yes_fx"):
+            st.balloons()
+            st.snow()
+            st.session_state.yes_fx = False
+        st.markdown(
+            """
+<div class="promise">
+    <div class="label">you said yes again</div>
+    <p>Then here's to year two, and to a lifetime after that. I love you, Kiran. Forever.</p>
+</div>
+""",
+            unsafe_allow_html=True,
+        )
+
+    _, mid, _ = st.columns([1, 2, 1])
+    with mid:
+        st.button("↺ Close the gift", key="close_gift", on_click=_close_surprise)
+
+
 # ------------------------- HERO -------------------------
 st.markdown(
     """
@@ -614,7 +861,7 @@ st.markdown(
 )
 
 # ------------------------- TABS -------------------------
-tab_home, tab_love, tab_und, tab_loy, tab_res, tab_letter = st.tabs(
+tab_home, tab_love, tab_und, tab_loy, tab_res, tab_letter, tab_surprise = st.tabs(
     [
         "🏠 Home",
         PILLARS["love"]["tab"],
@@ -622,6 +869,7 @@ tab_home, tab_love, tab_und, tab_loy, tab_res, tab_letter = st.tabs(
         PILLARS["loyalty"]["tab"],
         PILLARS["respect"]["tab"],
         "💌 My Letter",
+        "🎁 Surprise",
     ]
 )
 
@@ -679,7 +927,7 @@ with tab_home:
                 unsafe_allow_html=True,
             )
     st.markdown(
-        '<div class="hint">Open any tab above to read more and find love notes about it ♡</div>',
+        '<div class="hint">Open any tab above to read more and find love notes about it ♡ &nbsp;·&nbsp; and do not miss the 🎁 Surprise tab</div>',
         unsafe_allow_html=True,
     )
 
@@ -739,6 +987,10 @@ with tab_letter:
 """,
         unsafe_allow_html=True,
     )
+
+# ---- Surprise ----
+with tab_surprise:
+    render_surprise()
 
 # ------------------------- FOOTER -------------------------
 st.markdown(
