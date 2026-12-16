@@ -455,7 +455,7 @@ div.stButton { text-align: center; }
 
 # ------------------------- SURPRISE SETTINGS -------------------------
 # CHANGE THIS to your real engagement date (year, month, day)
-ENGAGEMENT_DATE = date(2025, 12, 16)
+ENGAGEMENT_DATE = date(2025, 12, 20)
 
 MONTHS = [
     ("Month 1", "The day we said yes to forever. My heart has never been so sure."),
